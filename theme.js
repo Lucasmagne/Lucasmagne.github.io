@@ -1,6 +1,7 @@
 (function () {
   const root = document.documentElement;
   const storageKey = 'lucas-portfolio-theme';
+  root.classList.add('js-enabled');
 
   function getSavedTheme() {
     try {
@@ -54,6 +55,54 @@
 
     updateLabel();
     header.appendChild(button);
+  }
+
+  function setupMobileNavigation() {
+    const header = document.querySelector('.site-header-inner');
+    const navigation = header && header.querySelector('.site-tabs');
+
+    if (!header || !navigation || header.querySelector('.nav-toggle')) return;
+
+    if (!navigation.id) navigation.id = 'site-navigation';
+
+    const button = document.createElement('button');
+    button.className = 'nav-toggle';
+    button.type = 'button';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', navigation.id);
+    button.setAttribute('aria-label', 'Open navigation');
+    button.innerHTML = '<span></span><span></span>';
+
+    const themeToggle = header.querySelector('.theme-toggle');
+    header.insertBefore(button, themeToggle || navigation);
+
+    function closeNavigation() {
+      header.classList.remove('nav-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Open navigation');
+    }
+
+    button.addEventListener('click', function () {
+      const isOpen = header.classList.toggle('nav-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    navigation.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeNavigation);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeNavigation();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!header.contains(event.target)) closeNavigation();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768) closeNavigation();
+    });
   }
 
   async function copyText(text) {
@@ -146,6 +195,7 @@
 
   function setupPageInteractions() {
     setupThemeToggle();
+    setupMobileNavigation();
     setupContactGroups();
     setupEmailCopy();
   }
