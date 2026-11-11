@@ -393,11 +393,11 @@ main {
   margin-top: 16px;
 }
 
-.home-section-card-aio .home-section-arrow {
+.home-section-card-aio .home-card-action {
   color: #b84e30;
 }
 
-.home-section-card-research .home-section-arrow {
+.home-section-card-research .home-card-action {
   color: #2e6a58;
 }
 
@@ -419,8 +419,121 @@ main {
   transition: transform 0.2s ease;
 }
 
+.home-card-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  color: #333;
+}
+
+.home-mini-animation {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 34px;
+}
+
+.home-mini-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 7px);
+  grid-template-rows: repeat(2, 7px);
+  gap: 4px;
+}
+
+.home-mini-projects i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: home-project-pulse 2.4s ease-in-out infinite;
+}
+
+.home-mini-projects i:nth-child(2) { animation-delay: -0.4s; }
+.home-mini-projects i:nth-child(3) { animation-delay: -0.8s; }
+.home-mini-projects i:nth-child(4) { animation-delay: -1.2s; }
+.home-mini-projects i:nth-child(5) { animation-delay: -1.6s; }
+.home-mini-projects i:nth-child(6) { animation-delay: -2s; }
+
+.home-mini-network::before,
+.home-mini-network::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  width: 27px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.42;
+  transform-origin: left center;
+}
+
+.home-mini-network::before {
+  top: 10px;
+  transform: rotate(24deg);
+}
+
+.home-mini-network::after {
+  bottom: 10px;
+  transform: rotate(-24deg);
+}
+
+.home-mini-network i {
+  position: absolute;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+  animation: home-network-pulse 2.6s ease-in-out infinite;
+}
+
+.home-mini-network i:nth-child(1) { left: 5px; top: 13px; }
+.home-mini-network i:nth-child(2) { right: 4px; top: 3px; animation-delay: -0.85s; }
+.home-mini-network i:nth-child(3) { right: 4px; bottom: 3px; animation-delay: -1.7s; }
+
+.home-mini-waveform {
+  gap: 3px;
+}
+
+.home-mini-waveform i {
+  width: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: home-wave-pulse 1.8s ease-in-out infinite;
+}
+
+.home-mini-waveform i:nth-child(1),
+.home-mini-waveform i:nth-child(7) { height: 9px; }
+.home-mini-waveform i:nth-child(2),
+.home-mini-waveform i:nth-child(6) { height: 17px; animation-delay: -0.3s; }
+.home-mini-waveform i:nth-child(3),
+.home-mini-waveform i:nth-child(5) { height: 25px; animation-delay: -0.6s; }
+.home-mini-waveform i:nth-child(4) { height: 32px; animation-delay: -0.9s; }
+
+@keyframes home-project-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.72); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes home-network-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; transform: scale(0.85); }
+  50% { box-shadow: 0 0 0 4px transparent; transform: scale(1); }
+}
+
+@keyframes home-wave-pulse {
+  0%, 100% { opacity: 0.45; transform: scaleY(0.55); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
 .home-section-card:hover .home-section-arrow {
   transform: translateX(5px);
+}
+
+.home-section-card:hover .home-mini-animation {
+  filter: saturate(1.2);
 }
 
 .initiative-main {
@@ -1349,6 +1462,22 @@ main {
   box-shadow: 0 9px 26px rgba(0, 0, 0, 0.38);
 }
 
+:root[data-theme='dark'] .home-section-card:not(.home-section-card-aio):not(.home-section-card-research) .home-card-action {
+  color: #f3f1eb;
+}
+
+:root[data-theme='dark'] .home-section-card-aio .home-card-action {
+  color: #d87354;
+}
+
+:root[data-theme='dark'] .home-section-card-research .home-card-action {
+  color: #6bad98;
+}
+
+:root[data-theme='dark'] .home-mini-network i {
+  background: #191c1f;
+}
+
 :root[data-theme='dark'] .home-section-card p,
 :root[data-theme='dark'] .initiative-description,
 :root[data-theme='dark'] .project-tagline,
@@ -1617,6 +1746,24 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .home-section-card {
+    gap: 14px;
+    padding: 24px 22px;
+  }
+
+  .home-card-action {
+    gap: 8px;
+  }
+
+  .home-mini-animation {
+    width: 38px;
+    transform: scale(0.9);
+  }
+
+  .home-section-arrow {
+    font-size: 1.75rem;
+  }
+
   .projects-hero-banner {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1729,7 +1876,10 @@ main {
   .build-core,
   .build-track,
   .build-chip,
-  .build-spark {
+  .build-spark,
+  .home-mini-projects i,
+  .home-mini-network i,
+  .home-mini-waveform i {
     animation: none;
   }
 }
