@@ -382,6 +382,26 @@ main {
   text-decoration: none;
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: home-card-reveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.home-section-card:nth-of-type(2) {
+  animation-delay: 0.12s;
+}
+
+.home-section-card:nth-of-type(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes home-card-reveal {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .home-section-card:hover {
@@ -1218,6 +1238,45 @@ main {
   display: block;
 }
 
+.project-meta {
+  display: grid;
+  grid-template-columns: 0.65fr 1.2fr 1.45fr 1fr;
+  overflow: hidden;
+  margin: -2px 0 28px;
+  padding: 0;
+  border: 1px solid #e4e8e5;
+  border-radius: 16px;
+  background: #f7f9f7;
+  box-shadow: 0 8px 22px rgba(34, 48, 40, 0.05);
+}
+
+.project-meta > div {
+  min-width: 0;
+  padding: 17px 18px;
+}
+
+.project-meta > div + div {
+  border-left: 1px solid #e1e6e2;
+}
+
+.project-meta dt {
+  margin: 0 0 6px;
+  color: #78817b;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-meta dd {
+  margin: 0;
+  color: #253029;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 .project-page {
   background: #fff;
 }
@@ -1646,6 +1705,24 @@ main {
   color: #111315;
 }
 
+:root[data-theme='dark'] .project-meta {
+  border-color: #30383a;
+  background: #191e20;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .project-meta > div + div {
+  border-left-color: #30383a;
+}
+
+:root[data-theme='dark'] .project-meta dt {
+  color: #8f9b95;
+}
+
+:root[data-theme='dark'] .project-meta dd {
+  color: #e3e6e1;
+}
+
 :root[data-theme='dark'] .project-button:hover {
   background: #d9d7d1;
 }
@@ -1829,6 +1906,22 @@ main {
     width: 140px;
   }
 
+  .project-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-meta > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .project-meta > div:nth-child(n + 3) {
+    border-top: 1px solid #e1e6e2;
+  }
+
+  :root[data-theme='dark'] .project-meta > div:nth-child(n + 3) {
+    border-top-color: #30383a;
+  }
+
   .project-section {
     padding: 20px;
   }
@@ -1879,7 +1972,8 @@ main {
   .build-spark,
   .home-mini-projects i,
   .home-mini-network i,
-  .home-mini-waveform i {
+  .home-mini-waveform i,
+  .home-section-card {
     animation: none;
   }
 }
